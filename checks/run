@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+# Starts one of the Hub's shared checks. pre-commit calls this for you, for
+# example "checks/run note-check file1.md file2.md".
+#
+# Each check is a Python script in this folder. uv runs it with a suitable
+# version of Python, and fetches the exact tool versions the check asks for.
+set -euo pipefail
+
+here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+check="${1:-}"
+if [ -z "$check" ]; then
+  echo "Which check? For example: checks/run note-check"
+  exit 2
+fi
+shift
+
+# Find uv. Some apps that make commits don't load your Terminal settings, so
+# also look in the usual install folders.
+uv_bin="$(command -v uv || true)"
+for candidate in /opt/homebrew/bin/uv /usr/local/bin/uv "$HOME/.local/bin/uv" "$HOME/.cargo/bin/uv"; do
+  if [ -n "$uv_bin" ]; then break; fi
+  if [ -x "$candidate" ]; then uv_bin="$candidate"; fi
+done
+if [ -z "$uv_bin" ]; then
+  echo "The shared checks need uv, which isn't installed (or can't be found)."
+  echo "Fix: run 'brew install uv' in Terminal, then try again."
+  exit 1
+fi
+export HUB_CHECKS_UV="$uv_bin"
+export PYTHONDONTWRITEBYTECODE=1
+
+script="$here/${check//-/_}.py"
+if [ ! -f "$script" ]; then
+  echo "There's no shared check called '$check'."
+  exit 2
+fi
+exec "$uv_bin" run --quiet --script "$script" "$@"

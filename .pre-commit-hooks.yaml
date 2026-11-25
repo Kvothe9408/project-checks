@@ -1,0 +1,43 @@
+# The Hub's shared checks, as pre-commit sees them. Projects list these by id
+# in their .pre-commit-config.yaml (see template/), at a pinned version such
+# as checks-v1.0. Each check's settings and tool versions live in its script
+# in checks/. What each one does: checks/_About the checks.md.
+#
+# Keep these in step with the Hub's own .pre-commit-config.yaml (a test checks).
+
+- id: secret-scan
+  name: Secret scan (passwords, API keys, tokens)
+  entry: checks/run secret-scan
+  language: unsupported_script
+  pass_filenames: false
+  always_run: true
+  minimum_pre_commit_version: "4.4.0"
+
+- id: large-files
+  name: Large-file guard (nothing over 5 MB)
+  entry: checks/run large-files
+  language: unsupported_script
+  minimum_pre_commit_version: "4.4.0"
+
+- id: note-check
+  name: Note check (Note Formats and Tooling list)
+  entry: checks/run note-check
+  language: unsupported_script
+  require_serial: true
+  minimum_pre_commit_version: "4.4.0"
+
+- id: python-tidy
+  name: Python tidiness (Ruff)
+  entry: checks/run python-tidy
+  language: unsupported_script
+  types_or: [python, pyi]
+  require_serial: true
+  minimum_pre_commit_version: "4.4.0"
+
+- id: python-tests
+  name: Python tests (pytest)
+  entry: checks/run python-tests
+  language: unsupported_script
+  pass_filenames: false
+  files: (\.py|(^|/)pyproject\.toml|(^|/)uv\.lock)$
+  minimum_pre_commit_version: "4.4.0"
