@@ -72,7 +72,17 @@ class NoteRules(unittest.TestCase):
         )
         self.assertEqual(len(found), 1)
         self.assertIn("isn't one of the allowed values", found[0].what)
-        self.assertIn("Planning, Building, Testing, Live or Paused", found[0].fix)
+        self.assertIn(
+            "Planning, Building, Testing, Live, Paused or Retired", found[0].fix
+        )
+
+    def test_retired_phase_and_antigravity_tool_pass(self):
+        retired = (
+            GOOD_STATUS.replace("phase: Planning", "phase: Retired")
+            .replace("waiting_on: owner", "waiting_on: Antigravity")
+            .replace("last_tool: Claude Code", "last_tool: Google Antigravity")
+        )
+        self.assertEqual(problems(note(retired)), [])
 
     def test_wrong_capitals_get_the_exact_spelling(self):
         found = problems(

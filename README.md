@@ -5,6 +5,7 @@ Automatic checks that catch common mistakes before they're saved. A set of proje
 - **Secret scan:** stops passwords, API keys and tokens from being saved to history, with [gitleaks](https://github.com/gitleaks/gitleaks).
 - **Large-file guard:** stops files over 5 MB.
 - **Note check:** keeps the projects' notes in their agreed shapes.
+- **Project rules hygiene:** keeps `AGENTS.md` within its 8,000-byte budget, band-only (no concrete AI model names), and free of broken Hub links when checked alongside the Hub.
 - **Python tidiness:** common Python mistakes and untidy layout, with [Ruff](https://docs.astral.sh/ruff/).
 - **Python tests:** runs a project's tests, with [pytest](https://docs.pytest.org/).
 
@@ -12,7 +13,7 @@ They run before every commit, through [pre-commit](https://pre-commit.com), and 
 
 ## Don't edit this repository
 
-It's a published copy. The master copy is kept in a private repository, where the checks are changed and tested. Each released version is then published here, with the same version tag, such as `checks-v3.0`. A change made here directly would be lost, so propose it in the master copy instead.
+It's a published copy. The master copy is kept in a private repository, where the checks are changed and tested. Each released version is then published here, with the same version tag, such as `checks-v4.0`. A change made here directly would be lost, so propose it in the master copy instead.
 
 A version never changes once it's published: its tag is never moved. A mistake is fixed in a new version.
 
@@ -30,6 +31,7 @@ repos:
       - id: secret-scan
       - id: large-files
       - id: note-check
+      - id: agents-hygiene
       - id: python-tidy
       - id: python-tests
 ```

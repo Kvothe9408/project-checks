@@ -26,6 +26,13 @@
   require_serial: true
   minimum_pre_commit_version: "4.4.0"
 
+- id: agents-hygiene
+  name: Project rules hygiene (AGENTS.md budget, no model names, valid Hub links)
+  entry: checks/run agents-hygiene
+  language: unsupported_script
+  files: (^|/)AGENTS\.md$
+  minimum_pre_commit_version: "4.4.0"
+
 - id: python-tidy
   name: Python tidiness (Ruff)
   entry: checks/run python-tidy

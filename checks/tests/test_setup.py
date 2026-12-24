@@ -54,7 +54,14 @@ class Setup(unittest.TestCase):
         own = hooks_in(HUB / ".pre-commit-config.yaml")
         self.assertEqual(
             list(shared),
-            ["secret-scan", "large-files", "note-check", "python-tidy", "python-tests"],
+            [
+                "secret-scan",
+                "large-files",
+                "note-check",
+                "agents-hygiene",
+                "python-tidy",
+                "python-tests",
+            ],
         )
         self.assertEqual(own, shared)
 

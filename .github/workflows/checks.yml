@@ -1,6 +1,6 @@
 # The Hub's shared checks on GitHub: a reusable workflow that every project
 # calls for each pull request, at a fixed version. A project's call looks like
-#   uses: Kvothe9408/project-checks/.github/workflows/checks.yml@checks-v3.0
+#   uses: Kvothe9408/project-checks/.github/workflows/checks.yml@checks-v4.0
 # (see template/.github/workflows/checks.yml). Projects call it from the
 # public copy of the checks, Kvothe9408/project-checks, which is published
 # from the private Hub. Never edit the public copy directly.
@@ -29,6 +29,6 @@ jobs:
           persist-credentials: false
 
       - name: Run the Hub's checks
-        uses: Kvothe9408/project-checks/.github/actions/run-checks@checks-v3.0
+        uses: Kvothe9408/project-checks/.github/actions/run-checks@checks-v4.0
         with:
-          version: checks-v3.0
+          version: checks-v4.0
