@@ -33,6 +33,14 @@
   files: (^|/)AGENTS\.md$
   minimum_pre_commit_version: "4.4.0"
 
+- id: api-requests
+  name: API requests (keys.toml dashboard entries for new API keys)
+  entry: checks/run api-requests
+  language: unsupported_script
+  files: (^|/)\.env\.example$|^keys\.toml$|\.(py|js|ts|jsx|tsx|sh)$
+  require_serial: true
+  minimum_pre_commit_version: "4.4.0"
+
 - id: python-tidy
   name: Python tidiness (Ruff)
   entry: checks/run python-tidy

@@ -6,6 +6,7 @@ Automatic checks that catch common mistakes before they're saved. A set of proje
 - **Large-file guard:** stops files over 5 MB.
 - **Note check:** keeps the projects' notes in their agreed shapes.
 - **Project rules hygiene:** keeps `AGENTS.md` within its 8,000-byte budget, band-only (no concrete AI model names), and free of broken Hub links when checked alongside the Hub.
+- **API requests:** ensures every uncommented name added to `.env.example` (mark non-secrets like `PORT=` with `# key-desk: ignore`) and every credential lookup in non-test code is registered in `keys.toml` with pricing tags, signup links, and setup steps (never secret values or extra fields).
 - **Python tidiness:** common Python mistakes and untidy layout, with [Ruff](https://docs.astral.sh/ruff/).
 - **Python tests:** runs a project's tests, with [pytest](https://docs.pytest.org/).
 
@@ -13,7 +14,7 @@ They run before every commit, through [pre-commit](https://pre-commit.com), and 
 
 ## Don't edit this repository
 
-It's a published copy. The master copy is kept in a private repository, where the checks are changed and tested. Each released version is then published here, with the same version tag, such as `checks-v4.0`. A change made here directly would be lost, so propose it in the master copy instead.
+It's a published copy. The master copy is kept in a private repository, where the checks are changed and tested. Each released version is then published here, with the same version tag, such as `checks-v5.0`. A change made here directly would be lost, so propose it in the master copy instead.
 
 A version never changes once it's published: its tag is never moved. A mistake is fixed in a new version.
 
@@ -32,6 +33,7 @@ repos:
       - id: large-files
       - id: note-check
       - id: agents-hygiene
+      - id: api-requests
       - id: python-tidy
       - id: python-tests
 ```

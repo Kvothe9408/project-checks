@@ -59,6 +59,7 @@ class Setup(unittest.TestCase):
                 "large-files",
                 "note-check",
                 "agents-hygiene",
+                "api-requests",
                 "python-tidy",
                 "python-tests",
             ],
